@@ -251,3 +251,4 @@ html:not(.anim) .hero__shade--l{display:none}
 .ba,.stay,.shop{--accent:var(--yellow)}
 .contact{--accent:var(--ink)}
 .notice{font-family:var(--body)}
+@media (max-aspect-ratio:9/10){.hero__tb{left:var(--gut);right:var(--gut);width:auto;top:calc(var(--hdr) + 12px);bottom:auto}.tb__h,.tb__r--n{display:none}.tb__r{grid-template-columns:62px 1fr}}
