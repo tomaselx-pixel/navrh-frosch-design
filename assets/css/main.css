@@ -70,13 +70,9 @@ p{margin:0}
 .dm .tk{stroke-width:1.1}
 .dm .dt{font-family:var(--mono);font-size:9.5px;font-weight:500;fill:#ffc632;letter-spacing:.02em;paint-order:stroke;stroke:#0c0d0e;stroke-width:3.5px;stroke-linejoin:round}
 .dm .ol{fill:rgba(246,180,14,.08);stroke:#f6b40e;stroke-width:1.2;opacity:0}
-.cross circle{fill:none;stroke:#f6b40e;stroke-width:.9}
-.cross .cross__dot{fill:#ffd65c;stroke:none}
-.cross path{stroke:#f6b40e;stroke-width:.9}
 .set--m .dm .ext,.set--m .dm .dl{stroke-width:1.1}.set--m .dm .tk{stroke-width:1.5}
 .set--m .dm .dt{font-size:13.5px;stroke-width:5px}
 .set--m .dm .ol{stroke-width:1.8}
-.set--m .cross{stroke-width:1.4}
 .hero__shade{position:absolute;inset:0;pointer-events:none;z-index:6}
 .hero__shade--l{background:linear-gradient(90deg,rgba(12,13,14,.92) 0%,rgba(12,13,14,.72) 28%,rgba(12,13,14,0) 52%);opacity:calc(1 - var(--introOut,0))}
 .hero__shade--b{background:linear-gradient(0deg,rgba(10,9,8,.86) 0%,rgba(10,9,8,.5) 30%,rgba(10,9,8,0) 58%);opacity:var(--end,0)}
@@ -145,7 +141,6 @@ html:not(.anim) .hero__shade--l{display:none}
 .anim .dm .dim:nth-of-type(2){animation-delay:1.95s}.anim .dm .dim:nth-of-type(3){animation-delay:2.2s}.anim .dm .dim:nth-of-type(4){animation-delay:2.45s}
 .anim .dm .dl{stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw .9s cubic-bezier(.6,.1,.2,1) 1.75s both}
 .anim .dm .dim:nth-of-type(2) .dl{animation-delay:2s}.anim .dm .dim:nth-of-type(3) .dl{animation-delay:2.25s}.anim .dm .dim:nth-of-type(4) .dl{animation-delay:2.5s}
-.anim .cross{opacity:0;animation:fade .6s ease 2.8s both}
 @keyframes fade{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.hero__hint span{animation:none}}
 
@@ -475,7 +470,6 @@ html:not(.anim) .hero__shade--l{display:none}
 
 .soc--inq{flex-wrap:wrap}
 
-/* v5b: drawing + photo live in the area below the header, anchored to its top edge, so the top dimension and crosshair are never hidden under the header */
-.hero__stage > .set,.hero__photo{top:calc(var(--hdr) + 20px)}
-@media (max-aspect-ratio:9/10){.hero__stage > .set,.hero__photo{top:0}}
-.hero__photo img{object-position:50% 0%}
+/* v5c: landscape hero as in the previous version, whole drawing + photo shifted down by 40 px; portrait unchanged */
+@media not (max-aspect-ratio:9/10){.hero__stage > .set--d,.hero__photo{top:40px;bottom:-40px}}
+@media (max-aspect-ratio:9/10){.hero__photo img{object-position:50% 0%}}
