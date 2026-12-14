@@ -474,3 +474,8 @@ html:not(.anim) .hero__shade--l{display:none}
 .tl__step.is-on .tl__ico{opacity:1}
 
 .soc--inq{flex-wrap:wrap}
+
+/* v5b: drawing + photo live in the area below the header, anchored to its top edge, so the top dimension and crosshair are never hidden under the header */
+.hero__stage > .set,.hero__photo{top:calc(var(--hdr) + 20px)}
+@media (max-aspect-ratio:9/10){.hero__stage > .set,.hero__photo{top:0}}
+.hero__photo img{object-position:50% 0%}
