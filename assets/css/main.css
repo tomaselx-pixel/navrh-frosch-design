@@ -50,46 +50,57 @@ p{margin:0}
 }
 @media (max-width:420px){.hdr__logo img{height:34px}.hdr__call{padding:10px 12px;font-size:14px}}
 
-/* hero */
-.hero{position:relative;height:420vh;background:var(--ink);margin-top:calc(-1 * var(--hdr))}
-.hero__stage{position:sticky;top:0;height:100vh;height:100svh;width:100%;overflow:hidden;color:#fff}
-.hero__still,.hero__still img,.hero__canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero__still img{object-fit:cover}
-.hero__canvas{display:block;opacity:0;transition:opacity .6s ease}
-.hero.is-live .hero__canvas{opacity:1}
-.hero__shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,9,8,.66) 0%,rgba(10,9,8,.32) 34%,rgba(10,9,8,0) 56%),linear-gradient(0deg,rgba(10,9,8,.55) 0%,rgba(10,9,8,0) 30%);opacity:calc(1 - var(--mid,0))}
-.hero__intro{position:absolute;left:var(--edge);bottom:clamp(64px,13vh,140px);width:min(620px,calc(100% - 36px));opacity:calc(1 - var(--introOut,0));transform:translateY(calc(var(--introOut,0) * -28px));pointer-events:auto}
+/* hero: two real photos, a laser line reveals the new kitchen. Native scroll, sticky stage, clip-path and opacity only. */
+.hero{position:relative;background:var(--ink);margin-top:calc(-1 * var(--hdr))}
+.hero__stage{position:relative;height:100vh;height:100svh;min-height:560px;width:100%;overflow:hidden;color:#fff;background:var(--ink)}
+.hero__layer{position:absolute;inset:0}
+.hero__img,.hero__img img{display:block;width:100%;height:100%}
+.hero__img img{object-fit:cover;object-position:50% 50%}
+.hero__layer--before .hero__img img{object-position:40% 50%}
+.hero__layer--after .hero__img img{object-position:60% 55%}
+.hero__glow{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 60% 38% at 56% 48%,rgba(255,176,72,.34),rgba(255,150,40,.10) 55%,rgba(255,150,40,0) 75%),linear-gradient(0deg,rgba(255,170,70,.10),rgba(255,170,70,0) 40%)}
+.hero__shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,9,8,.78) 0%,rgba(10,9,8,.5) 34%,rgba(10,9,8,0) 62%),linear-gradient(0deg,rgba(10,9,8,.6) 0%,rgba(10,9,8,0) 34%);opacity:calc(1 - var(--introOut,0))}
+.hero__laser{position:absolute;top:0;bottom:0;left:0;width:3px;margin-left:-1.5px;background:#ffd24a;box-shadow:0 0 6px 1px rgba(255,210,74,.95),0 0 26px 6px rgba(246,180,14,.55),0 0 90px 18px rgba(246,180,14,.22);opacity:0;will-change:transform;pointer-events:none}
+.hero__intro{position:absolute;left:var(--edge);bottom:clamp(64px,13vh,140px);width:min(640px,calc(100% - 2 * var(--gut)));opacity:calc(1 - var(--introOut,0));transform:translateY(calc(var(--introOut,0) * -24px));pointer-events:auto;z-index:3}
 .hero.is-past-intro .hero__intro{pointer-events:none;visibility:hidden}
 .hero h1{font-size:clamp(46px,7vw,104px);line-height:.92}
-.hero h1 span{color:var(--yellow);font-style:italic}
-.hero__lead{margin-top:20px;font-size:clamp(16px,1.35vw,19px);max-width:30em;color:#e9e4dc}
+.hero h1 em{color:var(--yellow);font-style:italic;display:block}
+.hero__lead{margin-top:20px;font-size:clamp(16px,1.35vw,19px);max-width:30em;color:#f0ebe3}
 .hero__ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.hero__steps{position:absolute;left:var(--edge);bottom:clamp(28px,6vh,60px);margin:0;padding:0;list-style:none;display:flex;gap:10px;flex-wrap:wrap;opacity:var(--mid,0);transition:opacity .3s}
+.hero__steps{position:absolute;left:var(--edge);bottom:clamp(28px,6vh,60px);margin:0;padding:0;list-style:none;display:flex;gap:10px;flex-wrap:wrap;opacity:var(--mid,0);z-index:3}
 .hero__steps li{font:600 14px/1 var(--body);padding:11px 14px;background:rgba(11,10,9,.82);color:rgba(255,255,255,.55);border-left:3px solid transparent;transition:color .35s,border-color .35s,background .35s}
 .hero__steps li b{font:italic 400 17px/1 var(--display);margin-right:8px;color:inherit}
 .hero__steps li.is-on{color:#fff;border-color:var(--yellow);background:rgba(11,10,9,.94)}
-.hero__hint{position:absolute;right:var(--edge);bottom:clamp(28px,6vh,60px);font:600 13px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#f1ece4;display:flex;align-items:center;gap:12px;opacity:calc(1 - var(--introOut,0));background:rgba(11,10,9,.6);padding:10px 14px}
+.hero__hint{position:absolute;right:var(--edge);bottom:clamp(28px,6vh,60px);font:600 13px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#f1ece4;display:flex;align-items:center;gap:12px;opacity:calc(1 - var(--introOut,0));background:rgba(11,10,9,.6);padding:10px 14px;z-index:3}
 .hero__hint span{width:2px;height:26px;background:linear-gradient(var(--yellow),transparent);animation:hint 1.8s ease-in-out infinite}
 @keyframes hint{0%{transform:translateY(-6px);opacity:.3}50%{transform:translateY(4px);opacity:1}100%{transform:translateY(-6px);opacity:.3}}
-.hero__end{position:absolute;left:var(--edge);top:calc(var(--hdr) + clamp(28px,8vh,90px));width:min(540px,calc(100% - 36px));padding:clamp(22px,3vw,36px);background:rgba(11,10,9,.86);border-top:3px solid var(--yellow);opacity:var(--end,0);transform:translateY(calc((1 - var(--end,0)) * 22px));visibility:hidden}
+.hero__end{position:absolute;left:var(--edge);top:calc(var(--hdr) + clamp(28px,8vh,90px));width:min(540px,calc(100% - 2 * var(--gut)));padding:clamp(22px,3vw,36px);background:rgba(11,10,9,.88);border-top:3px solid var(--yellow);opacity:var(--end,0);transform:translateY(calc((1 - var(--end,0)) * 18px));visibility:hidden;z-index:3}
 .hero.is-end .hero__end{visibility:visible}
 .hero__end-logo{width:clamp(140px,14vw,200px);height:auto}
 .hero__end-claim{font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,42px);line-height:1.02;margin-top:22px}
 @media (max-width:760px){
-  .hero{height:340vh}
-  .hero__shade{background:linear-gradient(0deg,rgba(10,9,8,.86) 0%,rgba(10,9,8,.55) 45%,rgba(10,9,8,0) 72%)}
-  .hero__intro{bottom:92px}
-  .hero__steps{left:var(--edge);right:var(--edge);bottom:22px;gap:6px}
+  .hero__shade{background:linear-gradient(0deg,rgba(10,9,8,.88) 0%,rgba(10,9,8,.6) 46%,rgba(10,9,8,.1) 78%)}
+  .hero__intro{bottom:96px}
+  .hero__steps{right:var(--edge);bottom:22px;gap:6px}
   .hero__steps li{display:none;font-size:15px}
   .hero__steps li.is-on{display:block}
   .hero__hint{display:none}
   .hero__end{top:auto;bottom:22px;width:auto;right:var(--edge)}
+  .hero__layer--before .hero__img img{object-position:35% 50%}
+  .hero__layer--after .hero__img img{object-position:50% 50%}
 }
-/* static hero: reduced motion or no WebGL */
-.hero.is-static{height:auto}
-.hero.is-static .hero__stage{position:relative;height:auto;min-height:100svh}
-.hero.is-static .hero__steps,.hero.is-static .hero__hint,.hero.is-static .hero__end{display:none}
-.hero.is-static .hero__intro{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+/* default = static (reduced motion, no script): finished kitchen with the intro text on top */
+.hero__layer--before,.hero__laser,.hero__steps,.hero__hint,.hero__end{display:none}
+.hero__layer--after{clip-path:none}
+/* animated: only when script runs and motion is allowed */
+.anim .hero{height:300vh}
+.anim .hero__stage{position:sticky;top:0}
+.anim .hero__layer--before{display:block}
+.anim .hero__layer--after{clip-path:inset(0 calc(100% - var(--cx,8%)) 0 0)}
+.anim .hero__laser{display:block;opacity:1}
+.anim .hero__steps,.anim .hero__hint{display:flex}
+.anim .hero__end{display:block}
+@media (max-width:760px){.anim .hero{height:260vh}}
 @media (prefers-reduced-motion:reduce){.hero__hint span{animation:none}}
 
 /* services */
